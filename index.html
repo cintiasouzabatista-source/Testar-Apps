@@ -11,13 +11,15 @@ h1{margin:0;font-size:22px;color:#ea580c} .sub{color:#666;font-size:13px;margin:
 .top{display:flex;gap:6px;margin-bottom:12px} .top button{flex:1;padding:11px;border:0;border-radius:10px;font-weight:700;cursor:pointer} .add{background:#ea580c;color:#fff} .limpar{background:#fee2e2;color:#991b1b}
 .search{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px}
 .contador{background:#fff7cc;border:2px solid #fde68a;border-radius:12px;padding:10px;text-align:center;margin-bottom:12px;font-weight:700}
+.salvo{text-align:center;font-size:12px;color:#16a34a;font-weight:700;height:18px;margin-bottom:6px}
 .item{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee}
 .item.ok{opacity:.75} .item.ok .nome{text-decoration:line-through}
 .check{width:24px;height:24px;accent-color:#22c55e;cursor:pointer}
 .nome{font-weight:700;min-width:80px;flex:0 0 90px;outline:none;border:1px solid transparent;border-radius:6px;padding:6px}
 .nome:focus{border-color:#ea580c;background:#fff7ed}
-.presente{flex:1;outline:none;border:1px solid transparent;border-radius:6px;padding:6px}
+.presente{flex:1;outline:none;border:1px solid transparent;border-radius:6px;padding:6px;min-height:32px}
 .presente:focus{border-color:#ea580c;background:#fff7ed}
+.presente:empty:before{content:attr(data-placeholder);color:#aaa}
 .pill{font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px;background:#dcfce7;color:#166534;white-space:nowrap}
 .pill.pendente{background:#fee2e2;color:#991b1b}
 .del{border:0;background:none;font-size:18px;cursor:pointer}
@@ -32,6 +34,7 @@ h1{margin:0;font-size:22px;color:#ea580c} .sub{color:#666;font-size:13px;margin:
 <div class="card">
 <h1>🎁 Amigo Secreto - Presentes</h1>
 <div class="sub">Clique no nome ou no presente pra editar • Marque ✅ quando já comprou</div>
+<div class="salvo" id="salvo"></div>
 <div class="contador" id="contador"></div>
 <input class="search" id="busca" placeholder="🔍 Buscar nome ou presente..." oninput="render()">
 <div class="top">
@@ -44,7 +47,7 @@ h1{margin:0;font-size:22px;color:#ea580c} .sub{color:#666;font-size:13px;margin:
 <input id="novoPresente" placeholder="Presente...">
 <button onclick="adicionar()">+</button>
 </div>
-<div class="small" style="margin-top:10px">Salva sozinho no celular. Pode fechar e abrir depois que continua igual.</div>
+<div class="small" style="margin-top:10px">Salva sozinho enquanto você digita. Pode fechar e abrir depois que continua igual.</div>
 </div>
 
 <div class="modalBg" id="modalBg"><div class="modal"><h3 id="toastTxt">Pronto!</h3><div class="modalBtns"><button class="btnOk" onclick="fecharModal()">OK</button></div></div></div>
@@ -69,9 +72,28 @@ let DEFAULT=[
 {nome:"Vinicius",presente:"",ok:false},
 ];
 let lista = JSON.parse(localStorage.getItem('presentes')||JSON.stringify(DEFAULT));
+let salvoTimer=null;
+function mostrarSalvo(){
+  let el=document.getElementById('salvo');
+  el.innerText='✓ Salvo';
+  clearTimeout(salvoTimer);
+  salvoTimer=setTimeout(()=>{el.innerText=''},2000);
+}
 function toast(t){document.getElementById('toastTxt').innerText=t;document.getElementById('modalBg').classList.add('open')}
 function fecharModal(){document.getElementById('modalBg').classList.remove('open')}
-function save(){localStorage.setItem('presentes',JSON.stringify(lista));render()}
+
+// CORREÇÃO PRINCIPAL: save(false) só grava no celular, NÃO recria a lista
+// Assim não perde o foco nem o que você digitou
+function save(recriar=true){
+  localStorage.setItem('presentes',JSON.stringify(lista));
+  atualizarContador();
+  if(recriar) render();
+  else mostrarSalvo();
+}
+function atualizarContador(){
+  let total=lista.length; let prontos=lista.filter(x=>x.ok).length;
+  document.getElementById('contador').innerText=`${prontos} de ${total} comprados • Faltam ${total-prontos}`;
+}
 function render(){
   let busca=(document.getElementById('busca').value||'').toLowerCase();
   let html='';
@@ -79,34 +101,43 @@ function render(){
     if(busca && !(item.nome.toLowerCase().includes(busca)||item.presente.toLowerCase().includes(busca))) return;
     html+=`<div class="item ${item.ok?'ok':''}">
     <input type="checkbox" class="check" ${item.ok?'checked':''} onchange="toggleOk(${i})">
-    <div class="nome" contenteditable="true" onblur="editarNome(${i},this.innerText)">${item.nome}</div>
-    <div class="presente" contenteditable="true" onblur="editarPresente(${i},this.innerText)" data-placeholder="Digite o presente...">${item.presente||''}</div>
+    <div class="nome" contenteditable="true" oninput="editarNome(${i},this)" onkeydown="sairComEnter(event,this)" onblur="finalizarEdicao(${i},this,'nome')">${item.nome}</div>
+    <div class="presente" contenteditable="true" oninput="editarPresente(${i},this)" onkeydown="sairComEnter(event,this)" onblur="finalizarEdicao(${i},this,'presente')" data-placeholder="Digite o presente...">${item.presente||''}</div>
     <span class="pill ${item.ok?'':'pendente'}">${item.ok?'✅ OK':'⏳ Falta'}</span>
     <button class="del" onclick="remover(${i})">🗑️</button>
     </div>`;
   });
   document.getElementById('lista').innerHTML=html||'Nenhum encontrado';
-  let total=lista.length; let prontos=lista.filter(x=>x.ok).length;
-  document.getElementById('contador').innerText=`${prontos} de ${total} comprados • Faltam ${total-prontos}`;
+  atualizarContador();
 }
-function toggleOk(i){lista[i].ok=!lista[i].ok;save()}
-function editarNome(i,v){lista[i].nome=v.trim()||lista[i].nome;save()}
-function editarPresente(i,v){lista[i].presente=v.trim();save()}
-function remover(i){if(confirm('Excluir '+lista[i].nome+'?')){lista.splice(i,1);save()}}
+function sairComEnter(e,el){ if(e.key==='Enter'){ e.preventDefault(); el.blur(); } }
+function toggleOk(i){lista[i].ok=!lista[i].ok;save(true)}
+// Agora salva a cada letra digitada, sem renderizar
+function editarNome(i,el){ lista[i].nome = el.innerText.replace(/\n/g,' ').trim(); save(false); }
+function editarPresente(i,el){ lista[i].presente = el.innerText.replace(/\n/g,' ').trim(); save(false); }
+// Ao sair do campo, garante que não ficou vazio e limpa quebra de linha
+function finalizarEdicao(i,el,tipo){
+  let v = el.innerText.replace(/\n/g,' ').trim();
+  if(tipo==='nome' && !v){ el.innerText = lista[i].nome; return; }
+  lista[i][tipo]=v;
+  el.innerText=v;
+  save(false);
+}
+function remover(i){if(confirm('Excluir '+lista[i].nome+'?')){lista.splice(i,1);save(true)}}
 function adicionar(){
   let n=document.getElementById('novoNome').value.trim();
   let p=document.getElementById('novoPresente').value.trim();
   if(!n) return toast('Digite o nome primeiro');
   lista.push({nome:n,presente:p,ok:false});
   document.getElementById('novoNome').value='';document.getElementById('novoPresente').value='';
-  save();toast('Adicionado!');
+  save(true);toast('Adicionado!');
 }
 function adicionarPrompt(){
   let n=prompt('Nome da pessoa:'); if(!n) return;
   let p=prompt('Presente:')||'';
-  lista.push({nome:n,presente:p,ok:false});save();
+  lista.push({nome:n,presente:p,ok:false});save(true);
 }
-function zerar(){if(confirm('Zerar tudo? Vai voltar pra lista original.')){lista=JSON.parse(JSON.stringify(DEFAULT));save()}}
+function zerar(){if(confirm('Zerar tudo? Vai voltar pra lista original.')){lista=JSON.parse(JSON.stringify(DEFAULT));save(true)}}
 render();
 </script>
 </body>
