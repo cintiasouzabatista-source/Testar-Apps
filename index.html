@@ -58,6 +58,11 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 <body>
 <div class="wrap">
 <h1>💰 Finanças</h1>
+<div class="campoData">
+  <label for="dataMes">📅 Mês / Ano</label>
+  <input type="month" id="dataMes" onchange="salvarData()">
+</div>
+<div class="sub">Toque no título pra recolher / expandir • Toque no ✏️ pra editar</div>
 <div class="sub">Dezembro • Toque no título pra recolher / expandir • Toque no ✏️ pra editar</div>
 <div class="salvo" id="salvo"></div>
 <div class="cards">
@@ -192,6 +197,17 @@ function renderTotais(){
   document.getElementById('resumoSaidas').innerText=`• ${saidas.length} itens • ${fmt(totS)}`;
   document.getElementById('resumoEntradas').innerText=`• ${entradas.length} itens • ${fmt(totE)}`;
 }
+  // CAMPO DATA / MÊS / ANO NO CABEÇALHO
+function salvarData(){
+  localStorage.setItem('fin2_dataMes', document.getElementById('dataMes').value);
+}
+// Carrega o mês salvo ou o mês atual
+let dataSalva = localStorage.getItem('fin2_dataMes');
+if(!dataSalva){
+  let hoje = new Date();
+  dataSalva = hoje.getFullYear() + '-' + String(hoje.getMonth()+1).padStart(2,'0');
+}
+document.getElementById('dataMes').value = dataSalva;
 function toggleCartao(){cartaoAberto=!cartaoAberto;render()}
 function abrirEditar(lista,i){
   editando={lista,index:i};
