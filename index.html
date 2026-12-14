@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhas Finanças - Dezembro</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial} body{margin:0;background:#fff7ed;padding:12px}
+.card{background:#fff;border-radius:16px;padding:16px;max-width:620px;margin:auto;box-shadow:0 4px 20px #0001}
+h1{margin:0;font-size:22px;color:#ea580c} .sub{color:#666;font-size:13px;margin:6px 0 12px}
+.resumo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.box{border-radius:12px;padding:12px;text-align:center}
+.box small{display:block;font-size:11px;opacity:.8} .box b{font-size:17px}
+.ent{background:#dcfce7;color:#166534} .sai{background:#fee2e2;color:#991b1b} .saldo{background:#fff7cc;color:#92400e;border:2px solid #fde68a}
+h2{font-size:16px;margin:18px 0 8px;color:#333}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f3f4f6;text-align:left;padding:8px 6px;font-size:11px}
+td{padding:8px 6px;border-bottom:1px solid #eee;vertical-align:middle}
+input{width:100%;border:1px solid transparent;background:transparent;padding:6px;border-radius:6px;font-size:13px}
+input:focus{border-color:#ea580c;background:#fff7ed;outline:none}
+input.valor{text-align:right;font-weight:700}
+.badge{font-size:11px;font-weight:800;padding:3px 7px;border-radius:20px;white-space:nowrap}
+.fixa{background:#dbeafe;color:#1e40af} .parc{background:#fef3c7;color:#92400e} .ass{background:#e9d5ff;color:#6b21a8} .div{background:#dcfce7;color:#166534}
+.totalRow td{font-weight:800;background:#f3f4f6;border-top:2px solid #ccc}
+.totalRow .valor{color:#dc2626}
+.totalEnt .valor{color:#16a34a}
+/* Cartão clicável */
+.cartaoRow{cursor:pointer;background:#fff7ed !important}
+.cartaoRow:hover{background:#ffedd5 !important}
+.cartaoRow td{font-weight:700}
+.seta{font-size:12px;color:#ea580c}
+.detalhe{display:none}
+.detalhe.open{display:table-row}
+.detalhe td{padding:0;background:#fffbeb}
+.detalheBox{padding:12px}
+.detalheBox h3{margin:0 0 6px;font-size:14px;color:#92400e}
+.detalheBox p{margin:0 0 10px;font-size:12px;color:#666}
+.miniTable th{background:#fef3c7}
+.addRow{display:flex;gap:6px;margin-top:10px}
+.addRow input{border:1px solid #ddd;background:#fff}
+.addRow button,.btnAdd{padding:10px 14px;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.btnDel{border:0;background:none;font-size:16px;cursor:pointer}
+.topBtns{display:flex;gap:6px;margin-bottom:10px}
+.topBtns button{flex:1;padding:11px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+.add{background:#ea580c;color:#fff} .limpar{background:#fee2e2;color:#991b1b}
+.salvo{text-align:center;font-size:12px;color:#16a34a;font-weight:700;height:18px}
+.sobra{margin-top:12px;background:#dcfce7;border-radius:12px;padding:12px;text-align:center;font-weight:700;color:#166534}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💰 Minhas Finanças</h1>
+<div class="sub">Clique no <b>Cartão de Crédito</b> pra abrir os gastos dele • Clique em qualquer campo pra editar</div>
+<div class="salvo" id="salvo"></div>
+<div class="resumo">
+  <div class="box ent"><small>Entradas</small><b id="totEnt">R$ 0,00</b></div>
+  <div class="box sai"><small>Saídas</small><b id="totSai">R$ 0,00</b></div>
+  <div class="box saldo"><small>Sobra</small><b id="totSaldo">R$ 0,00</b></div>
+</div>
 
+<h2>📤 Saídas</h2>
+<div class="topBtns"><button class="add" onclick="addSaida()">+ Adicionar saída</button><button class="limpar" onclick="zerar()">🔄 Zerar</button></div>
+<table>
+<thead><tr><th>Descrição</th><th>Conta</th><th style="text-align:right">Valor</th><th>Tipo</th><th></th></tr></thead>
+<tbody id="listaSaidas"></tbody>
+<tfoot><tr class="totalRow"><td colspan="2">Total Saídas</td><td class="valor" id="totalSaidasFoot">R$ 0,00</td><td></td><td></td></tr></tfoot>
+</table>
+
+<h2>📥 Entradas</h2>
+<table>
+<thead><tr><th>Descrição</th><th>Conta</th><th style="text-align:right">À Receber</th><th></th></tr></thead>
+<tbody id="listaEntradas"></tbody>
+<tfoot><tr class="totalRow totalEnt"><td colspan="2">Total Entradas</td><td class="valor" id="totalEntFoot">R$ 0,00</td><td></td></tr></tfoot>
+</table>
+
+<div class="sobra" id="sobraTxt"></div>
+<div class="sub" style="margin-top:10px">Salva sozinho no celular. Cartão: o total dos gastos de dentro dele tem que bater com o valor da linha do Cartão de Crédito.</div>
+</div>
+
+<script>
+let DEFAULT_SAIDAS=[
+{desc:"Google One",conta:"Cartão MP",valor:9.99,tipo:"Assinaturas"},
+{desc:"MP Seg.",conta:"Cartão MP",valor:5.99,tipo:"Assinaturas"},
+{desc:"Prudential",conta:"Cartão MP",valor:146.08,tipo:"Fixa"},
+{desc:"Meli",conta:"Cartão MP",valor:9.90,tipo:"Assinaturas"},
+{desc:"Honda Elite",conta:"Cartão MP",valor:735.62,tipo:"Parcelada",parc:"05/12"},
+{desc:"Zurick Seg",conta:"Cartão MP",valor:134.13,tipo:"Parcelada",parc:"07/12"},
+{desc:"Netflix",conta:"Cartão MP",valor:25.90,tipo:"Assinaturas"},
+{desc:"Agua",conta:"MP",valor:100,tipo:"Fixa"},
+{desc:"Energia Eletrica",conta:"MP",valor:140,tipo:"Fixa"},
+{desc:"Tim Soso",conta:"MP",valor:20,tipo:"Fixa"},
+{desc:"Tim Cintia",conta:"MP",valor:32.99,tipo:"Fixa"},
+{desc:"Tim Fibra",conta:"MP",valor:99.99,tipo:"Fixa"},
+{desc:"Cartao Credito",conta:"Cartão MP",valor:1494.73,tipo:"Diversos",ehCartao:true},
+];
+let DEFAULT_ENTRADAS=[
+{desc:"Salário",conta:"MP",valor:4600},
+{desc:"Férias",conta:"MP",valor:5906.55},
+{desc:"13º 1ª Parc",conta:"MP",valor:0},
+{desc:"13º 2ª Parc",conta:"MP",valor:2083.70},
+];
+// Gastos DENTRO do cartão - edita aqui, começa com exemplos pra você trocar
+let DEFAULT_CARTAO=[
+{desc:"Mercado",cat:"Alimentação",valor:0},
+{desc:"iFood / Comida",cat:"Comida",valor:0},
+{desc:"Combustível",cat:"Transporte",valor:0},
+{desc:"Farmácia",cat:"Saúde",valor:0},
+{desc:"Outros",cat:"Diversos",valor:0},
+];
+let saidas = JSON.parse(localStorage.getItem('fin_saidas')||JSON.stringify(DEFAULT_SAIDAS));
+let entradas = JSON.parse(localStorage.getItem('fin_entradas')||JSON.stringify(DEFAULT_ENTRADAS));
+let cartao = JSON.parse(localStorage.getItem('fin_cartao')||JSON.stringify(DEFAULT_CARTAO));
+let cartaoAberto = false;
+let salvoTimer=null;
+
+function fmt(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function num(v){return parseFloat(String(v).replace(',','.'))||0}
+function mostrarSalvo(){let el=document.getElementById('salvo');el.innerText='✓ Salvo';clearTimeout(salvoTimer);salvoTimer=setTimeout(()=>el.innerText='',2000)}
+function save(){localStorage.setItem('fin_saidas',JSON.stringify(saidas));localStorage.setItem('fin_entradas',JSON.stringify(entradas));localStorage.setItem('fin_cartao',JSON.stringify(cartao));mostrarSalvo();atualizarTotais()}
+
+function badge(tipo){
+  let c = tipo==='Fixa'?'fixa':tipo==='Parcelada'?'parc':tipo==='Assinaturas'?'ass':'div';
+  return `<span class="badge ${c}">${tipo}</span>`;
+}
+function render(){
+  // SAÍDAS
+  let html='';
+  saidas.forEach((s,i)=>{
+    if(s.ehCartao){
+      html+=`<tr class="cartaoRow" onclick="toggleCartao()"><td>💳 ${s.desc} <span class="seta">${cartaoAberto?'▲ Clique pra fechar':'▼ Clique pra ver os gastos'}</span></td><td><input value="${s.conta}" oninput="editarSaida(${i},'conta',this.value)" onclick="event.stopPropagation()"></td><td><input class="valor" value="${s.valor}" oninput="editarSaida(${i},'valor',this.value)" onclick="event.stopPropagation()"></td><td>${badge(s.tipo)}</td><td></td></tr>`;
+      html+=`<tr class="detalhe ${cartaoAberto?'open':''}"><td colspan="5"><div class="detalheBox">
+        <h3>💳 Gastos dentro do Cartão de Crédito</h3>
+        <p>É aqui que você controla o vilão. Lança cada gasto e o total aqui embaixo tem que bater com os <b>R$ ${fmt(num(s.valor))}</b> da linha de cima. <span id="alertaCartao"></span></p>
+        <table class="miniTable"><thead><tr><th>Descrição</th><th>Categoria</th><th style="text-align:right">Valor</th><th></th></tr></thead><tbody id="listaCartao"></tbody>
+        <tfoot><tr class="totalRow"><td colspan="2">Total dentro do cartão</td><td class="valor" id="totalCartaoFoot">R$ 0,00</td><td></td></tr></tfoot></table>
+        <div class="addRow"><input id="novoCartaoDesc" placeholder="Ex: Mercado..."><input id="novoCartaoCat" placeholder="Categoria..."><input id="novoCartaoValor" placeholder="Valor R$" inputmode="decimal"><button onclick="addCartao()">+</button></div>
+      </div></td></tr>`;
+    } else {
+      html+=`<tr><td><input value="${s.desc}" oninput="editarSaida(${i},'desc',this.value)"></td><td><input value="${s.conta}" oninput="editarSaida(${i},'conta',this.value)"></td><td><input class="valor" value="${s.valor}" oninput="editarSaida(${i},'valor',this.value)"></td><td>${badge(s.tipo)}${s.parc?`<br><small>${s.parc}</small>`:''}</td><td><button class="btnDel" onclick="removerSaida(${i})">🗑️</button></td></tr>`;
+    }
+  });
+  document.getElementById('listaSaidas').innerHTML=html;
+
+  // CARTÃO DETALHE
+  let hc='';
+  cartao.forEach((c,i)=>{
+    hc+=`<tr><td><input value="${c.desc}" oninput="editarCartao(${i},'desc',this.value)"></td><td><input value="${c.cat}" oninput="editarCartao(${i},'cat',this.value)"></td><td><input class="valor" value="${c.valor}" oninput="editarCartao(${i},'valor',this.value)"></td><td><button class="btnDel" onclick="removerCartao(${i})">🗑️</button></td></tr>`;
+  });
+  let elC=document.getElementById('listaCartao');
+  if(elC) elC.innerHTML=hc;
+
+  // ENTRADAS
+  let he='';
+  entradas.forEach((e,i)=>{
+    he+=`<tr><td><input value="${e.desc}" oninput="editarEntrada(${i},'desc',this.value)"></td><td><input value="${e.conta}" oninput="editarEntrada(${i},'conta',this.value)"></td><td><input class="valor" value="${e.valor}" oninput="editarEntrada(${i},'valor',this.value)"></td><td><button class="btnDel" onclick="removerEntrada(${i})">🗑️</button></td></tr>`;
+  });
+  document.getElementById('listaEntradas').innerHTML=he;
+  atualizarTotais();
+}
+function atualizarTotais(){
+  let totS = saidas.reduce((s,x)=>s+num(x.valor),0);
+  let totE = entradas.reduce((s,x)=>s+num(x.valor),0);
+  let totC = cartao.reduce((s,x)=>s+num(x.valor),0);
+  let sobra = totE - totS;
+  document.getElementById('totEnt').innerText=fmt(totE);
+  document.getElementById('totSai').innerText=fmt(totS);
+  document.getElementById('totSaldo').innerText=fmt(sobra);
+  document.getElementById('totalSaidasFoot').innerText=fmt(totS);
+  document.getElementById('totalEntFoot').innerText=fmt(totE);
+  document.getElementById('sobraTxt').innerText=`Sobra no mês: ${fmt(sobra)}  •  Cartão usado: ${fmt(totC)}`;
+  let footC=document.getElementById('totalCartaoFoot');
+  if(footC) footC.innerText=fmt(totC);
+  let alerta=document.getElementById('alertaCartao');
+  if(alerta){
+    let cartaoLinha = saidas.find(x=>x.ehCartao);
+    if(cartaoLinha){
+      let dif = totC - num(cartaoLinha.valor);
+      if(Math.abs(dif)<0.01) alerta.innerHTML=`<b style="color:#16a34a">✅ Bateu! Total do cartão confere.</b>`;
+      else if(totC===0) alerta.innerHTML=`<b style="color:#888">Lança os gastos pra ver onde foi.</b>`;
+      else alerta.innerHTML=`<b style="color:#dc2626">⚠️ Falta lançar ${fmt(Math.abs(dif))} pra bater com a fatura.</b>`;
+    }
+  }
+}
+function toggleCartao(){cartaoAberto=!cartaoAberto;render()}
+function editarSaida(i,campo,v){saidas[i][campo]=campo==='valor'?v:v;save();renderSemPerderFoco()}
+function editarEntrada(i,campo,v){entradas[i][campo]=v;save();renderSemPerderFoco()}
+function editarCartao(i,campo,v){cartao[i][campo]=v;save();renderSemPerderFoco()}
+function renderSemPerderFoco(){ /* só atualiza totais, não recria a lista enquanto digita */ atualizarTotais(); }
+function addSaida(){saidas.push({desc:"Nova saída",conta:"MP",valor:0,tipo:"Diversos"});save();render()}
+function addCartao(){
+  let d=document.getElementById('novoCartaoDesc').value.trim();
+  let c=document.getElementById('novoCartaoCat').value.trim()||'Diversos';
+  let v=document.getElementById('novoCartaoValor').value.trim()||'0';
+  if(!d) return alert('Digite a descrição');
+  cartao.push({desc:d,cat:c,valor:v});save();render();
+}
+function removerSaida(i){if(confirm('Excluir?')){saidas.splice(i,1);save();render()}}
+function removerEntrada(i){if(confirm('Excluir?')){entradas.splice(i,1);save();render()}}
+function removerCartao(i){if(confirm('Excluir gasto do cartão?')){cartao.splice(i,1);save();render()}}
+function zerar(){if(confirm('Zerar tudo e voltar pro original?')){saidas=JSON.parse(JSON.stringify(DEFAULT_SAIDAS));entradas=JSON.parse(JSON.stringify(DEFAULT_ENTRADAS));cartao=JSON.parse(JSON.stringify(DEFAULT_CARTAO));save();render()}}
+render();
+</script>
+</body>
+</html>
