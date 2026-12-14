@@ -42,7 +42,6 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 .badgeConta{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap}
 .badgeDebito{background:#dcfce7;color:#166534} .badgeCartao{background:#dbeafe;color:#1e40af}
 .contasTop{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-/* CARTÃO SEM PRETO - AGORA CLARINHO */
 .cartao{border:2px solid #cbd5e1;cursor:pointer;background:#fff}
 .pixRow{border:2px solid #bbf7d0;cursor:pointer;background:#fff}
 .detalhe{display:none;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:8px}
@@ -126,38 +125,37 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 </div>
 <label>Valor R$</label><input id="fValor" inputmode="decimal" placeholder="0,00">
 <div id="campoTipo"><label>Tipo</label><select id="fTipo"><option>Fixa</option><option>Parcelada</option><option>Assinaturas</option><option>Diversos</option></select></div>
-<div id="campoCat" style="display:none"><label>Categoria</label><input id="fCat" placeholder="Ex: Alimentação"></div>
 <div class="modalBtns"><button class="btnCanc" onclick="fecharModal()">Cancelar</button><button class="btnSalvar" onclick="salvarModal()">Salvar ✓</button></div>
 </div></div>
 
 <script>
-// AGORA AS DESPESAS JÁ NASCEM DENTRO DO CARTÃO CERTO - NÃO FICAM SOLTAS EM SAÍDAS
+// CORRIGIDO: agora só tem TIPO, não tem mais CAT duplicado
 let DEFAULT_CARTAO=[
-{desc:"Google One",cat:"Assinaturas",valor:9.99,tipo:"Assinaturas"},
-{desc:"MP Seg.",cat:"Assinaturas",valor:5.99,tipo:"Assinaturas"},
-{desc:"Prudential",cat:"Fixa",valor:146.08,tipo:"Fixa"},
-{desc:"Meli",cat:"Assinaturas",valor:9.90,tipo:"Assinaturas"},
-{desc:"Honda Elite",cat:"Parcelada",valor:735.62,tipo:"Parcelada"},
-{desc:"Zurick Seg",cat:"Parcelada",valor:134.13,tipo:"Parcelada"},
-{desc:"Netflix",cat:"Assinaturas",valor:25.90,tipo:"Assinaturas"},
-{desc:"Mercado",cat:"Alimentação",valor:0,tipo:"Diversos"},
-{desc:"iFood / Comida",cat:"Comida",valor:0,tipo:"Diversos"},
-{desc:"Combustível",cat:"Transporte",valor:0,tipo:"Diversos"},
-{desc:"Farmácia",cat:"Saúde",valor:0,tipo:"Diversos"},
-{desc:"Outros",cat:"Diversos",valor:0,tipo:"Diversos"},
+{desc:"Google One",valor:9.99,tipo:"Assinaturas"},
+{desc:"MP Seg.",valor:5.99,tipo:"Assinaturas"},
+{desc:"Prudential",valor:146.08,tipo:"Fixa"},
+{desc:"Meli",valor:9.90,tipo:"Assinaturas"},
+{desc:"Honda Elite",valor:735.62,tipo:"Parcelada"},
+{desc:"Zurick Seg",valor:134.13,tipo:"Parcelada"},
+{desc:"Netflix",valor:25.90,tipo:"Assinaturas"},
+{desc:"Mercado",valor:0,tipo:"Diversos"},
+{desc:"iFood / Comida",valor:0,tipo:"Diversos"},
+{desc:"Combustível",valor:0,tipo:"Diversos"},
+{desc:"Farmácia",valor:0,tipo:"Diversos"},
+{desc:"Outros",valor:0,tipo:"Diversos"},
 ];
 let DEFAULT_PIX=[
-{desc:"Agua",cat:"Fixa",valor:100,tipo:"Fixa"},
-{desc:"Energia Eletrica",cat:"Fixa",valor:140,tipo:"Fixa"},
-{desc:"Tim Soso",cat:"Fixa",valor:20,tipo:"Fixa"},
-{desc:"Tim Cintia",cat:"Fixa",valor:32.99,tipo:"Fixa"},
-{desc:"Tim Fibra",cat:"Fixa",valor:99.99,tipo:"Fixa"},
-{desc:"Pix Mercado",cat:"Alimentação",valor:0,tipo:"Diversos"},
-{desc:"Pix Combustível",cat:"Transporte",valor:0,tipo:"Diversos"},
-{desc:"Pix Farmácia",cat:"Saúde",valor:0,tipo:"Diversos"},
-{desc:"Débito / Pix Outros",cat:"Diversos",valor:0,tipo:"Diversos"},
+{desc:"Agua",valor:100,tipo:"Fixa"},
+{desc:"Energia Eletrica",valor:140,tipo:"Fixa"},
+{desc:"Tim Soso",valor:20,tipo:"Fixa"},
+{desc:"Tim Cintia",valor:32.99,tipo:"Fixa"},
+{desc:"Tim Fibra",valor:99.99,tipo:"Fixa"},
+{desc:"Pix Mercado",valor:0,tipo:"Diversos"},
+{desc:"Pix Combustível",valor:0,tipo:"Diversos"},
+{desc:"Pix Farmácia",valor:0,tipo:"Diversos"},
+{desc:"Débito / Pix Outros",valor:0,tipo:"Diversos"},
 ];
-let DEFAULT_SAIDAS=[]; // Saídas soltas - só pra despesa sem conta, o resto sobe pros cartões
+let DEFAULT_SAIDAS=[];
 let DEFAULT_ENTRADAS=[
 {desc:"Salário",conta:"MP",valor:4600,icon:"💰"},
 {desc:"Férias",conta:"MP",valor:5906.55,icon:"🏖️"},
@@ -183,29 +181,15 @@ function carregarMes(){
   let p=localStorage.getItem('fin2_pix_'+mesAtual);
   let vc=localStorage.getItem('fin2_valorCartao_'+mesAtual);
   let vp=localStorage.getItem('fin2_valorPix_'+mesAtual);
-  // Se for arquivo antigo, MIGRA: tudo que era MP vai pro Pix, tudo que era Cartão MP vai pro Cartão
-  let saidasAntigas = s ? JSON.parse(s) : (mesAtual==='2026-12' ? [{desc:"Google One",conta:"Cartão MP",valor:9.99,tipo:"Assinaturas"},{desc:"MP Seg.",conta:"Cartão MP",valor:5.99,tipo:"Assinaturas"},{desc:"Prudential",conta:"Cartão MP",valor:146.08,tipo:"Fixa"},{desc:"Meli",conta:"Cartão MP",valor:9.90,tipo:"Assinaturas"},{desc:"Honda Elite",conta:"Cartão MP",valor:735.62,tipo:"Parcelada"},{desc:"Zurick Seg",conta:"Cartão MP",valor:134.13,tipo:"Parcelada"},{desc:"Netflix",conta:"Cartão MP",valor:25.90,tipo:"Assinaturas"},{desc:"Agua",conta:"MP",valor:100,tipo:"Fixa"},{desc:"Energia Eletrica",conta:"MP",valor:140,tipo:"Fixa"},{desc:"Tim Soso",conta:"MP",valor:20,tipo:"Fixa"},{desc:"Tim Cintia",conta:"MP",valor:32.99,tipo:"Fixa"},{desc:"Tim Fibra",conta:"MP",valor:99.99,tipo:"Fixa"}] : []);
   saidas = [];
   entradas = e ? JSON.parse(e) : (mesAtual==='2026-12' ? JSON.parse(JSON.stringify(DEFAULT_ENTRADAS)) : []);
-  cartao = c ? JSON.parse(c) : JSON.parse(JSON.stringify(DEFAULT_CARTAO));
-  pix = p ? JSON.parse(p) : JSON.parse(JSON.stringify(DEFAULT_PIX));
-  // MIGRAÇÃO: se ainda tem saidas antigas e os cartões estão zerados, sobe elas
-  if(saidasAntigas.length>0 && !c && !p){
-    saidasAntigas.forEach(x=>{
-      if(x.conta==='MP'){
-        let achado = pix.find(y=>y.desc===x.desc);
-        if(achado) achado.valor=x.valor; else pix.push({desc:x.desc,cat:x.tipo||'Diversos',valor:x.valor,tipo:x.tipo});
-      } else {
-        let achado = cartao.find(y=>y.desc===x.desc);
-        if(achado) achado.valor=x.valor; else cartao.push({desc:x.desc,cat:x.tipo||'Diversos',valor:x.valor,tipo:x.tipo});
-      }
-    });
-  }
-  // Se tinha saidas soltas que não são MP/Cartão, mantém
-  if(s) { let tmp=JSON.parse(s); tmp.forEach(x=>{ if(x.conta!=='MP' && x.conta!=='Cartão MP') saidas.push(x); }); }
+  // Limpa o CAT antigo se existir - fica só com TIPO
+  function limpar(arr){ return arr.map(x=>({desc:x.desc, valor:x.valor, tipo:x.tipo||x.cat||'Diversos'})); }
+  cartao = c ? limpar(JSON.parse(c)) : JSON.parse(JSON.stringify(DEFAULT_CARTAO));
+  pix = p ? limpar(JSON.parse(p)) : JSON.parse(JSON.stringify(DEFAULT_PIX));
+  if(s){ let tmp=JSON.parse(s); tmp.forEach(x=>{ if(x.conta!=='MP' && x.conta!=='Cartão MP') saidas.push(x); }); }
   valorCartao = vc!==null ? vc : '1494.73';
   valorPix = vp!==null ? vp : '0';
-  // Se for primeiro uso, o total do Pix já é a soma das contas MP que subiram
   if(vp===null && mesAtual==='2026-12'){ valorPix = String(pix.reduce((s,x)=>s+num(x.valor),0)); }
 }
 
@@ -244,27 +228,28 @@ function render(){
 
   let totC = cartao.reduce((s,x)=>s+num(x.valor),0);
   let difC = totC - num(valorCartao);
-  let d=`<div class="detalhe ${cartaoAberto?'open':''}"><h3>💳 Gastos dentro do Cartão Crédito</h3><p>Água? Não. Aqui só o que é <b>Cartão MP</b>: Google One, Prudential, Honda, Netflix... Total tem que bater com ${fmt(valorCartao)}.</p>`;
-  cartao.forEach((c,i)=>{ d+=`<div class="miniRow"><b>${c.desc}</b><span>${c.cat} • ${pill(c.tipo||'Diversos')}</span><b style="text-align:right">${fmt(c.valor)}</b><button class="edit" onclick="abrirEditar('cartao',${i})">✏️</button><button class="del" onclick="remover('cartao',${i})">🗑️</button></div>`; });
+  let d=`<div class="detalhe ${cartaoAberto?'open':''}"><h3>💳 Gastos dentro do Cartão Crédito</h3><p>Aqui só o que é <b>Cartão MP</b>. Total tem que bater com ${fmt(valorCartao)}.</p>`;
+  // CORRIGIDO: mostra só o pill do Tipo, 1 vez, sem repetir cat
+  cartao.forEach((c,i)=>{ d+=`<div class="miniRow"><b>${c.desc}</b><span>${pill(c.tipo||'Diversos')}</span><b style="text-align:right">${fmt(c.valor)}</b><button class="edit" onclick="abrirEditar('cartao',${i})">✏️</button><button class="del" onclick="remover('cartao',${i})">🗑️</button></div>`; });
   d+=`<div class="totalLinha"><span>Soma dos gastos</span><span>${fmt(totC)}</span></div>`;
   if(Math.abs(difC)<0.01) d+=`<div class="alerta ok">✅ Bateu! Soma confere com a fatura.</div>`;
   else if(totC===0) d+=`<div class="alerta warn">Lança os gastos.</div>`;
   else d+=`<div class="alerta warn">⚠️ Falta ${fmt(Math.abs(difC))} pra bater com a fatura de ${fmt(valorCartao)}.</div>`;
-  d+=`<div class="addMini"><input id="ncDesc" placeholder="Ex: Mercado"><input id="ncCat" placeholder="Categoria"><input id="ncValor" placeholder="Valor" inputmode="decimal"><button onclick="addCartaoRapido()">+</button></div></div>`;
+  d+=`<div class="addMini"><input id="ncDesc" placeholder="Ex: Mercado"><input id="ncValor" placeholder="Valor" inputmode="decimal"><button onclick="addCartaoRapido()">+</button></div></div>`;
   document.getElementById('detalheCartao').innerHTML=d;
 
   let totP = pix.reduce((s,x)=>s+num(x.valor),0);
   let difP = totP - num(valorPix);
-  let dp=`<div class="detalhe ${pixAberto?'open':''}" style="border-color:#bbf7d0"><h3>⚡ Gastos no Cartão Débito / Pix</h3><p>Aqui só o que é <b>MP</b>: Água, Energia, Tim Soso, Tim Cintia, Tim Fibra... Total tem que bater com ${fmt(valorPix)}.</p>`;
-  pix.forEach((c,i)=>{ dp+=`<div class="miniRow"><b>${c.desc}</b><span>${c.cat} • ${pill(c.tipo||'Diversos')}</span><b style="text-align:right">${fmt(c.valor)}</b><button class="edit" onclick="abrirEditar('pix',${i})">✏️</button><button class="del" onclick="remover('pix',${i})">🗑️</button></div>`; });
+  let dp=`<div class="detalhe ${pixAberto?'open':''}" style="border-color:#bbf7d0"><h3>⚡ Gastos no Cartão Débito / Pix</h3><p>Aqui só o que é <b>MP</b>. Total tem que bater com ${fmt(valorPix)}.</p>`;
+  // CORRIGIDO: mostra só o pill do Tipo, 1 vez
+  pix.forEach((c,i)=>{ dp+=`<div class="miniRow"><b>${c.desc}</b><span>${pill(c.tipo||'Diversos')}</span><b style="text-align:right">${fmt(c.valor)}</b><button class="edit" onclick="abrirEditar('pix',${i})">✏️</button><button class="del" onclick="remover('pix',${i})">🗑️</button></div>`; });
   dp+=`<div class="totalLinha"><span>Soma dos gastos</span><span>${fmt(totP)}</span></div>`;
   if(Math.abs(difP)<0.01) dp+=`<div class="alerta ok">✅ Bateu! Soma confere.</div>`;
   else if(totP===0) dp+=`<div class="alerta warn">Lança os Pix.</div>`;
   else dp+=`<div class="alerta warn">⚠️ Falta ${fmt(Math.abs(difP))} pra bater com o total de ${fmt(valorPix)}.</div>`;
-  dp+=`<div class="addMini"><input id="npDesc" placeholder="Ex: Pix Mercado"><input id="npCat" placeholder="Categoria"><input id="npValor" placeholder="Valor" inputmode="decimal"><button onclick="addPixRapido()">+</button></div></div>`;
+  dp+=`<div class="addMini"><input id="npDesc" placeholder="Ex: Pix Mercado"><input id="npValor" placeholder="Valor" inputmode="decimal"><button onclick="addPixRapido()">+</button></div></div>`;
   document.getElementById('detalhePix').innerHTML=dp;
 
-  // SAÍDAS - agora só o que não tem conta MP/Cartão (quase sempre vazio, porque tudo subiu)
   let h='';
   if(saidas.length===0) h=`<div class="vazio">Tudo já subiu pros cartões lá em cima ☝️<br>Água, Luz e Tim estão dentro do Débito / Pix.<br>Google One, Honda e Netflix estão dentro do Cartão Crédito.<br><br>Se lançar uma despesa nova com MP, ela sobe pro Débito. Se lançar com Cartão MP, sobe pro Crédito.</div>`;
   else {
@@ -310,17 +295,16 @@ function abrirEditar(lista,i){
   document.getElementById('fConta').value=obj.conta||'MP';
   document.getElementById('fValor').value=obj.valor||'';
   document.getElementById('fTipo').value=obj.tipo||'Diversos';
-  document.getElementById('fCat').value=obj.cat||'';
-  document.getElementById('campoTipo').style.display = (lista==='cartao'||lista==='pix')?'none':'block';
-  document.getElementById('campoCat').style.display = (lista==='cartao'||lista==='pix')?'block':'none';
+  // CORRIGIDO: modal agora sempre mostra Tipo, nunca mostra Categoria duplicada
+  document.getElementById('campoTipo').style.display='block';
   document.getElementById('wrapConta').style.display = (lista==='cartao'||lista==='pix')?'none':'block';
   document.getElementById('modalBg').classList.add('open');
 }
 function abrirNovo(lista){
   editando={lista,index:-1};
   document.getElementById('modalTitulo').innerText = lista==='entrada'?'Nova entrada':'Nova despesa - vai subir pro cartão certo';
-  document.getElementById('fDesc').value='';document.getElementById('fConta').value='MP';document.getElementById('fValor').value='';document.getElementById('fTipo').value='Diversos';document.getElementById('fCat').value='';
-  document.getElementById('campoTipo').style.display='block';document.getElementById('campoCat').style.display='none';document.getElementById('wrapConta').style.display='block';
+  document.getElementById('fDesc').value='';document.getElementById('fConta').value='MP';document.getElementById('fValor').value='';document.getElementById('fTipo').value='Diversos';
+  document.getElementById('campoTipo').style.display='block';document.getElementById('wrapConta').style.display='block';
   document.getElementById('modalBg').classList.add('open');
 }
 function fecharModal(){document.getElementById('modalBg').classList.remove('open')}
@@ -329,18 +313,16 @@ function salvarModal(){
   let conta=document.getElementById('fConta').value;
   let valor=document.getElementById('fValor').value.trim()||'0';
   let tipo=document.getElementById('fTipo').value;
-  let cat=document.getElementById('fCat').value.trim()||tipo;
   if(!desc) return alert('Digite a descrição');
   if(editando.lista==='contaCartao'){ valorCartao=valor; fecharModal(); save(); render(); return; }
   if(editando.lista==='contaPix'){ valorPix=valor; fecharModal(); save(); render(); return; }
-  // NOVA REGRA: despesa nova já SOBE pro cartão certo pela conta
   if(editando.index===-1 && editando.lista==='saida'){
-    if(conta==='MP'){ pix.push({desc,cat,tipo,valor}); valorPix = String(num(valorPix)+num(valor)); }
-    else { cartao.push({desc,cat,tipo,valor}); valorCartao = String(num(valorCartao)+num(valor)); }
+    if(conta==='MP'){ pix.push({desc,tipo,valor}); valorPix = String(num(valorPix)+num(valor)); }
+    else { cartao.push({desc,tipo,valor}); valorCartao = String(num(valorCartao)+num(valor)); }
     fecharModal(); save(); render(); return;
   }
   let novo;
-  if(editando.lista==='cartao'||editando.lista==='pix') novo={desc,cat,valor,tipo};
+  if(editando.lista==='cartao'||editando.lista==='pix') novo={desc,valor,tipo};
   else if(editando.lista==='entrada') novo={desc,conta,valor,icon:'💰'};
   else novo={desc,conta,valor,tipo,icon: conta==='MP'?'⚡':'💳'};
   if(editando.index===-1){
@@ -366,17 +348,15 @@ function remover(lista,i){
 }
 function addCartaoRapido(){
   let d=document.getElementById('ncDesc').value.trim();
-  let c=document.getElementById('ncCat').value.trim()||'Diversos';
   let v=document.getElementById('ncValor').value.trim()||'0';
   if(!d) return alert('Digite o que gastou');
-  cartao.push({desc:d,cat:c,valor:v,tipo:'Diversos'});save();render();
+  cartao.push({desc:d,valor:v,tipo:'Diversos'});save();render();
 }
 function addPixRapido(){
   let d=document.getElementById('npDesc').value.trim();
-  let c=document.getElementById('npCat').value.trim()||'Diversos';
   let v=document.getElementById('npValor').value.trim()||'0';
   if(!d) return alert('Digite o que gastou no Pix');
-  pix.push({desc:d,cat:c,valor:v,tipo:'Diversos'});save();render();
+  pix.push({desc:d,valor:v,tipo:'Diversos'});save();render();
 }
 function zerarTudo(){
   if(!confirm('Resetar TUDO? Vai apagar todos os meses e voltar pro original de dezembro.')) return;
