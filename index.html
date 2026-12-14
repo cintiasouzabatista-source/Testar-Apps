@@ -13,14 +13,19 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 .card small{color:#64748b;font-size:11px} .card b{display:block;font-size:17px;margin-top:4px}
 .card.ent b{color:#16a34a} .card.sai b{color:#dc2626} .card.saldo{background:#0f172a;color:#fff;border-color:#0f172a} .card.saldo small{color:#cbd5e1}
 .sec{margin-top:22px}
-.secTop{display:flex;align-items:center;justify-content:space-between}
-.secTop h2{font-size:16px;margin:0}
+.secTop{display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px 14px}
+.secTop:active{background:#f1f5f9}
+.secTop h2{font-size:16px;margin:0;display:flex;align-items:center;gap:8px}
+.secTop h2 .seta{font-size:12px;color:#64748b;transition:transform .2s;display:inline-block}
+.secTop.fechado h2 .seta{transform:rotate(-90deg)}
+.secTop .resumoSec{font-size:12px;color:#64748b;font-weight:700}
+.secTop .resumoSec b{color:#0f172a}
 .btn{border:0;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px}
 .btnAdd{background:#0f172a;color:#fff}
 .btnZerar{background:#f1f5f9;color:#64748b}
 .list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.list.fechado{display:none}
 .row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px}
-.row:active{border-color:#cbd5e1}
 .icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:#f1f5f9}
 .info{flex:1;min-width:0}
 .info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -32,8 +37,7 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 .pill{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px}
 .fixa{background:#dbeafe;color:#1e40af} .parc{background:#fef3c7;color:#92400e} .ass{background:#f3e8ff;color:#6b21a8} .div{background:#dcfce7;color:#166534}
 .cartao{border:2px solid #0f172a;cursor:pointer}
-.cartao .info b{color:#0f172a}
-.detalhe{display:none;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:-2px}
+.detalhe{display:none;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:8px}
 .detalhe.open{display:block}
 .detalhe h3{margin:0;font-size:14px} .detalhe p{margin:6px 0 10px;font-size:12px;color:#64748b}
 .miniRow{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5f9}
@@ -41,8 +45,7 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 .totalLinha{display:flex;justify-content:space-between;font-weight:800;padding:10px 0;font-size:13px}
 .alerta{font-size:12px;font-weight:700;padding:8px;border-radius:10px;text-align:center;margin-top:8px}
 .ok{background:#dcfce7;color:#166534} .warn{background:#fef3c7;color:#92400e}
-.addMini{display:flex;gap:6px;margin-top:10px} .addMini input{flex:1;padding:10px;border:1px solid #e2e8f0;border-radius:10px} .addMini button{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800}
-/* Modal editar */
+.addMini{display:flex;gap:6px;margin-top:10px} .addMini input{flex:1;padding:10px;border:1px solid #e2e8f0;border-radius:10px;min-width:0} .addMini button{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800}
 .modalBg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:99}
 .modalBg.open{display:flex} .modal{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px;padding-bottom:30px}
 .modal h3{margin:0 0 14px;font-size:17px} .modal label{font-size:12px;font-weight:700;color:#64748b;display:block;margin:12px 0 4px}
@@ -55,7 +58,7 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 <body>
 <div class="wrap">
 <h1>💰 Finanças</h1>
-<div class="sub">Dezembro • Toque no ✏️ pra editar qualquer despesa</div>
+<div class="sub">Dezembro • Toque no título pra recolher / expandir • Toque no ✏️ pra editar</div>
 <div class="salvo" id="salvo"></div>
 <div class="cards">
   <div class="card ent"><small>Entradas</small><b id="totEnt">R$ 0</b></div>
@@ -64,23 +67,28 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 </div>
 
 <div class="sec">
-  <div class="secTop"><h2>Saídas</h2><div><button class="btn btnZerar" onclick="zerar()">Zerar</button> <button class="btn btnAdd" onclick="abrirNovo('saida')">+ Nova</button></div></div>
+  <div class="secTop" id="topSaidas" onclick="toggleSec('saidas')">
+    <h2><span class="seta">▼</span> Saídas <span class="resumoSec" id="resumoSaidas"></span></h2>
+    <div onclick="event.stopPropagation()"><button class="btn btnZerar" onclick="zerar()">Zerar</button> <button class="btn btnAdd" onclick="abrirNovo('saida')">+ Nova</button></div>
+  </div>
   <div class="list" id="listaSaidas"></div>
   <div id="detalheCartao"></div>
 </div>
 
 <div class="sec">
-  <div class="secTop"><h2>Entradas</h2><button class="btn btnAdd" onclick="abrirNovo('entrada')">+ Nova</button></div>
+  <div class="secTop" id="topEntradas" onclick="toggleSec('entradas')">
+    <h2><span class="seta">▼</span> Entradas <span class="resumoSec" id="resumoEntradas"></span></h2>
+    <div onclick="event.stopPropagation()"><button class="btn btnAdd" onclick="abrirNovo('entrada')">+ Nova</button></div>
+  </div>
   <div class="list" id="listaEntradas"></div>
 </div>
-<p style="font-size:12px;color:#94a3b8;text-align:center;margin-top:20px">Salva sozinho no celular • Cartão: toque na linha pra ver os gastos de dentro</p>
+<p style="font-size:12px;color:#94a3b8;text-align:center;margin-top:20px">Salva sozinho no celular • Clica no título pra recolher</p>
 </div>
 
-<!-- MODAL EDITAR -->
 <div class="modalBg" id="modalBg"><div class="modal">
 <h3 id="modalTitulo">Editar</h3>
 <label>Descrição</label><input id="fDesc" placeholder="Ex: Mercado">
-<label>Conta</label><input id="fConta" placeholder="Ex: MP / Cartão MP">
+<div id="wrapConta"><label>Conta</label><input id="fConta" placeholder="Ex: MP / Cartão MP"></div>
 <label>Valor R$</label><input id="fValor" inputmode="decimal" placeholder="0,00">
 <div id="campoTipo"><label>Tipo</label><select id="fTipo"><option>Fixa</option><option>Parcelada</option><option>Assinaturas</option><option>Diversos</option></select></div>
 <div id="campoCat" style="display:none"><label>Categoria</label><input id="fCat" placeholder="Ex: Alimentação"></div>
@@ -120,12 +128,23 @@ let saidas = JSON.parse(localStorage.getItem('fin2_saidas')||JSON.stringify(DEFA
 let entradas = JSON.parse(localStorage.getItem('fin2_entradas')||JSON.stringify(DEFAULT_ENTRADAS));
 let cartao = JSON.parse(localStorage.getItem('fin2_cartao')||JSON.stringify(DEFAULT_CARTAO));
 let cartaoAberto=false;
-let editando=null; // {lista:'saida'|'entrada'|'cartao', index:-1 para novo}
+let aberto={saidas:true, entradas:true}; // controla recolhido / expandido
+let editando=null;
 
 function fmt(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function num(v){return parseFloat(String(v).replace(',','.'))||0}
 function save(){localStorage.setItem('fin2_saidas',JSON.stringify(saidas));localStorage.setItem('fin2_entradas',JSON.stringify(entradas));localStorage.setItem('fin2_cartao',JSON.stringify(cartao));let el=document.getElementById('salvo');el.innerText='✓ Salvo';setTimeout(()=>el.innerText='',2000);renderTotais()}
 function pill(tipo){let c=tipo==='Fixa'?'fixa':tipo==='Parcelada'?'parc':tipo==='Assinaturas'?'ass':'div';return `<span class="pill ${c}">${tipo}</span>`}
+
+// NOVO: recolher / expandir a lista toda
+function toggleSec(qual){
+  aberto[qual]=!aberto[qual];
+  document.getElementById(qual==='saidas'?'listaSaidas':'listaEntradas').classList.toggle('fechado',!aberto[qual]);
+  document.getElementById(qual==='saidas'?'topSaidas':'topEntradas').classList.toggle('fechado',!aberto[qual]);
+  // se fechar Saídas, esconde também o detalhe do cartão
+  if(qual==='saidas' && !aberto.saidas) document.getElementById('detalheCartao').style.display='none';
+  else if(qual==='saidas') document.getElementById('detalheCartao').style.display='block';
+}
 
 function render(){
   let h='';
@@ -137,8 +156,9 @@ function render(){
     }
   });
   document.getElementById('listaSaidas').innerHTML=h;
+  document.getElementById('listaSaidas').classList.toggle('fechado',!aberto.saidas);
+  document.getElementById('topSaidas').classList.toggle('fechado',!aberto.saidas);
 
-  // detalhe cartão
   let totC = cartao.reduce((s,x)=>s+num(x.valor),0);
   let cartaoLinha = saidas.find(x=>x.ehCartao);
   let dif = totC - (cartaoLinha?num(cartaoLinha.valor):0);
@@ -152,12 +172,15 @@ function render(){
   else d+=`<div class="alerta warn">⚠️ Falta lançar ${fmt(Math.abs(dif))} pra bater com a fatura.</div>`;
   d+=`<div class="addMini"><input id="ncDesc" placeholder="Ex: Mercado"><input id="ncCat" placeholder="Categoria"><input id="ncValor" placeholder="Valor" inputmode="decimal"><button onclick="addCartaoRapido()">+</button></div></div>`;
   document.getElementById('detalheCartao').innerHTML=d;
+  document.getElementById('detalheCartao').style.display = aberto.saidas?'block':'none';
 
   let he='';
   entradas.forEach((e,i)=>{
     he+=`<div class="row"><div class="icon">${e.icon||'💰'}</div><div class="info"><b>${e.desc}</b><span>${e.conta}</span></div><div class="val" style="color:#16a34a">${fmt(e.valor)}</div><button class="edit" onclick="abrirEditar('entrada',${i})">✏️</button><button class="del" onclick="remover('entrada',${i})">🗑️</button></div>`;
   });
   document.getElementById('listaEntradas').innerHTML=he;
+  document.getElementById('listaEntradas').classList.toggle('fechado',!aberto.entradas);
+  document.getElementById('topEntradas').classList.toggle('fechado',!aberto.entradas);
   renderTotais();
 }
 function renderTotais(){
@@ -166,6 +189,8 @@ function renderTotais(){
   document.getElementById('totEnt').innerText=fmt(totE);
   document.getElementById('totSai').innerText=fmt(totS);
   document.getElementById('totSaldo').innerText=fmt(totE-totS);
+  document.getElementById('resumoSaidas').innerText=`• ${saidas.length} itens • ${fmt(totS)}`;
+  document.getElementById('resumoEntradas').innerText=`• ${entradas.length} itens • ${fmt(totE)}`;
 }
 function toggleCartao(){cartaoAberto=!cartaoAberto;render()}
 function abrirEditar(lista,i){
@@ -179,19 +204,14 @@ function abrirEditar(lista,i){
   document.getElementById('fCat').value=obj.cat||'';
   document.getElementById('campoTipo').style.display = lista==='cartao'?'none':'block';
   document.getElementById('campoCat').style.display = lista==='cartao'?'block':'none';
-  // No cartão não tem conta, esconde
-  document.getElementById('fConta').parentElement.style.display='none';
-  // Na verdade mostra conta só pra saida/entrada - corrige: label + input
-  let labels=document.querySelectorAll('.modal label');
-  if(lista==='cartao'){document.getElementById('fConta').style.display='none';}
-  else {document.getElementById('fConta').style.display='block';}
+  document.getElementById('wrapConta').style.display = lista==='cartao'?'none':'block';
   document.getElementById('modalBg').classList.add('open');
 }
 function abrirNovo(lista){
   editando={lista,index:-1};
   document.getElementById('modalTitulo').innerText = lista==='entrada'?'Nova entrada':'Nova despesa';
   document.getElementById('fDesc').value='';document.getElementById('fConta').value='MP';document.getElementById('fValor').value='';document.getElementById('fTipo').value='Diversos';document.getElementById('fCat').value='';
-  document.getElementById('campoTipo').style.display='block';document.getElementById('campoCat').style.display='none';document.getElementById('fConta').style.display='block';
+  document.getElementById('campoTipo').style.display='block';document.getElementById('campoCat').style.display='none';document.getElementById('wrapConta').style.display='block';
   document.getElementById('modalBg').classList.add('open');
 }
 function fecharModal(){document.getElementById('modalBg').classList.remove('open')}
@@ -207,7 +227,7 @@ function salvarModal(){
   else if(editando.lista==='entrada') novo={desc,conta,valor,icon:'💰'};
   else novo={desc,conta,valor,tipo,icon:'💸'};
   if(editando.index===-1){
-    if(editando.lista==='saida') saidas.splice(saidas.length-1,0,novo); // antes do cartão
+    if(editando.lista==='saida') saidas.splice(saidas.length-1,0,novo);
     else if(editando.lista==='entrada') entradas.push(novo);
     else cartao.push(novo);
   } else {
