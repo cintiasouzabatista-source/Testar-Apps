@@ -14,7 +14,7 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 .card.ent b{color:#16a34a} .card.sai b{color:#dc2626} .card.saldo{background:#e2e8f0;color:#0f172a;border-color:#cbd5e1} .card.saldo small{color:#64748b}
 .campoData{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:8px 10px;margin:12px 0}
 .campoData span{font-size:13px;font-weight:700;white-space:nowrap}
-.setaMes{border:0;background:#f1f5f9;width:44px;height:44px;min-width:44px;border-radius:999px;font-size:24px;font-weight:800;cursor:pointer;line-height:1;touch-action:manipulation}
+.setaMes{border:0;background:#f1f5f9;width:44px;height:44px;min-width:44px;border-radius:999px;font-size:24px;font-weight:800;cursor:pointer;line-height:1}
 .mesAtual{flex:1;text-align:center;background:#f1f5f9;border-radius:10px;padding:11px 4px;font-size:14px;font-weight:700;text-transform:lowercase;min-width:0}
 .sec{margin-top:18px}
 .secTop{display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px 14px;gap:8px;flex-wrap:wrap}
@@ -22,8 +22,8 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 .secTop h2 .seta{font-size:12px;color:#64748b;transition:transform .2s;display:inline-block}
 .secTop.fechado h2 .seta{transform:rotate(-90deg)}
 .resumoSec{font-size:12px;color:#64748b;font-weight:700}
-.btn{border:0;border-radius:999px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:13px;min-height:44px;touch-action:manipulation;white-space:nowrap}
-.btnAdd{background:#0f172a;color:#fff}
+.btn{border:0;border-radius:999px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:13px;min-height:44px;white-space:nowrap}
+.btnAdd{background:#334155;color:#fff}
 .btnZerar{background:#fee2e2;color:#991b1b}
 .filtro{border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:11px 10px;font-size:13px;font-weight:700;color:#334155;cursor:pointer;min-height:44px;max-width:140px}
 .list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
@@ -35,15 +35,16 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 .info span{font-size:12px;color:#64748b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .val{font-weight:800;font-size:14px;text-align:right;flex-shrink:0}
 .val small{display:block;font-weight:400;font-size:11px;color:#64748b}
-.edit{border:0;background:#f1f5f9;width:44px;height:44px;min-width:44px;border-radius:999px;cursor:pointer;font-size:17px;flex-shrink:0;touch-action:manipulation}
+.edit{border:0;background:#f1f5f9;width:44px;height:44px;min-width:44px;border-radius:999px;cursor:pointer;font-size:17px;flex-shrink:0}
 .del{border:0;background:none;cursor:pointer;font-size:18px;opacity:.5;width:36px;height:44px;flex-shrink:0}
 .pill{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap}
 .fixa{background:#dbeafe;color:#1e40af} .parc{background:#fef3c7;color:#92400e} .ass{background:#f3e8ff;color:#6b21a8} .div{background:#dcfce7;color:#166534}
 .badgeConta{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap}
-.badgeDebito{background:#dcfce7;color:#166534} .badgeCartao{background:#0f172a;color:#fff}
+.badgeDebito{background:#dcfce7;color:#166534} .badgeCartao{background:#dbeafe;color:#1e40af}
 .contasTop{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.cartao{border:2px solid #0f172a;cursor:pointer}
-.pixRow{border:2px solid #16a34a;cursor:pointer}
+/* CARTÃO SEM PRETO - AGORA CLARINHO */
+.cartao{border:2px solid #cbd5e1;cursor:pointer;background:#fff}
+.pixRow{border:2px solid #bbf7d0;cursor:pointer;background:#fff}
 .detalhe{display:none;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:8px}
 .detalhe.open{display:block}
 .detalhe h3{margin:0;font-size:14px} .detalhe p{margin:6px 0 10px;font-size:12px;color:#64748b}
@@ -58,7 +59,7 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 .modal h3{margin:0 0 14px;font-size:17px} .modal label{font-size:12px;font-weight:700;color:#64748b;display:block;margin:12px 0 4px}
 .modal input,.modal select{width:100%;padding:13px;border:1px solid #e2e8f0;border-radius:12px;font-size:16px}
 .modalBtns{display:flex;gap:8px;margin-top:18px} .modalBtns button{flex:1;padding:14px;border:0;border-radius:12px;font-weight:800;cursor:pointer;min-height:48px}
-.btnSalvar{background:#0f172a;color:#fff} .btnCanc{background:#f1f5f9}
+.btnSalvar{background:#334155;color:#fff} .btnCanc{background:#f1f5f9}
 .salvo{text-align:center;font-size:12px;color:#16a34a;font-weight:700;height:16px}
 .vazio{text-align:center;color:#94a3b8;font-size:13px;padding:16px;background:#fff;border:1px dashed #e2e8f0;border-radius:14px}
 @media(max-width:380px){ .cards b{font-size:13px} .secTop{padding:12px 10px} .row{padding:10px 8px} .val{font-size:13px} .mesAtual{font-size:13px} }
@@ -95,8 +96,6 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
         <option value="Parcelada">Parcelada</option>
         <option value="Assinaturas">Assinaturas</option>
         <option value="Diversos">Diversos</option>
-        <option value="CONTA_DEBITO">Só Débito / Pix</option>
-        <option value="CONTA_CARTAO">Só Cartão</option>
       </select>
       <button class="btn btnZerar" onclick="zerarTudo()">Resetar tudo</button>
       <button class="btn btnAdd" onclick="abrirNovo('saida')">+ Nova</button>
@@ -112,7 +111,7 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
   </div>
   <div class="list" id="listaEntradas"></div>
 </div>
-<p style="font-size:12px;color:#94a3b8;text-align:center;margin-top:20px">MP = Débito / Pix • Cartão MP = Cartão de Crédito • Salva sozinho por mês</p>
+<p style="font-size:12px;color:#94a3b8;text-align:center;margin-top:20px">MP = Débito / Pix • Cartão MP = Cartão de Crédito • Tudo que é MP sobe pro Débito, tudo que é Cartão sobe pro Crédito</p>
 </div>
 
 <div class="modalBg" id="modalBg"><div class="modal">
@@ -123,7 +122,7 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
   <option value="MP">MP - Débito / Pix ⚡</option>
   <option value="Cartão MP">Cartão MP - Cartão de Crédito 💳</option>
 </select>
-<p style="font-size:12px;color:#64748b;margin:6px 0 0">MP = Débito ou Pix • Cartão MP = Cartão de Crédito</p>
+<p style="font-size:12px;color:#64748b;margin:6px 0 0">MP sobe pro Cartão Débito • Cartão MP sobe pro Cartão Crédito</p>
 </div>
 <label>Valor R$</label><input id="fValor" inputmode="decimal" placeholder="0,00">
 <div id="campoTipo"><label>Tipo</label><select id="fTipo"><option>Fixa</option><option>Parcelada</option><option>Assinaturas</option><option>Diversos</option></select></div>
@@ -132,38 +131,38 @@ h1{font-size:22px;margin:0} .sub{color:#64748b;font-size:13px;margin:6px 0 16px}
 </div></div>
 
 <script>
-let DEFAULT_SAIDAS=[
-{desc:"Google One",conta:"Cartão MP",valor:9.99,tipo:"Assinaturas",icon:"☁️"},
-{desc:"MP Seg.",conta:"Cartão MP",valor:5.99,tipo:"Assinaturas",icon:"🛡️"},
-{desc:"Prudential",conta:"Cartão MP",valor:146.08,tipo:"Fixa",icon:"🛡️"},
-{desc:"Meli",conta:"Cartão MP",valor:9.90,tipo:"Assinaturas",icon:"🛒"},
-{desc:"Honda Elite",conta:"Cartão MP",valor:735.62,tipo:"Parcelada",icon:"🛵"},
-{desc:"Zurick Seg",conta:"Cartão MP",valor:134.13,tipo:"Parcelada",icon:"🛡️"},
-{desc:"Netflix",conta:"Cartão MP",valor:25.90,tipo:"Assinaturas",icon:"🎬"},
-{desc:"Agua",conta:"MP",valor:100,tipo:"Fixa",icon:"💧"},
-{desc:"Energia Eletrica",conta:"MP",valor:140,tipo:"Fixa",icon:"💡"},
-{desc:"Tim Soso",conta:"MP",valor:20,tipo:"Fixa",icon:"📱"},
-{desc:"Tim Cintia",conta:"MP",valor:32.99,tipo:"Fixa",icon:"📱"},
-{desc:"Tim Fibra",conta:"MP",valor:99.99,tipo:"Fixa",icon:"📶"},
+// AGORA AS DESPESAS JÁ NASCEM DENTRO DO CARTÃO CERTO - NÃO FICAM SOLTAS EM SAÍDAS
+let DEFAULT_CARTAO=[
+{desc:"Google One",cat:"Assinaturas",valor:9.99,tipo:"Assinaturas"},
+{desc:"MP Seg.",cat:"Assinaturas",valor:5.99,tipo:"Assinaturas"},
+{desc:"Prudential",cat:"Fixa",valor:146.08,tipo:"Fixa"},
+{desc:"Meli",cat:"Assinaturas",valor:9.90,tipo:"Assinaturas"},
+{desc:"Honda Elite",cat:"Parcelada",valor:735.62,tipo:"Parcelada"},
+{desc:"Zurick Seg",cat:"Parcelada",valor:134.13,tipo:"Parcelada"},
+{desc:"Netflix",cat:"Assinaturas",valor:25.90,tipo:"Assinaturas"},
+{desc:"Mercado",cat:"Alimentação",valor:0,tipo:"Diversos"},
+{desc:"iFood / Comida",cat:"Comida",valor:0,tipo:"Diversos"},
+{desc:"Combustível",cat:"Transporte",valor:0,tipo:"Diversos"},
+{desc:"Farmácia",cat:"Saúde",valor:0,tipo:"Diversos"},
+{desc:"Outros",cat:"Diversos",valor:0,tipo:"Diversos"},
 ];
+let DEFAULT_PIX=[
+{desc:"Agua",cat:"Fixa",valor:100,tipo:"Fixa"},
+{desc:"Energia Eletrica",cat:"Fixa",valor:140,tipo:"Fixa"},
+{desc:"Tim Soso",cat:"Fixa",valor:20,tipo:"Fixa"},
+{desc:"Tim Cintia",cat:"Fixa",valor:32.99,tipo:"Fixa"},
+{desc:"Tim Fibra",cat:"Fixa",valor:99.99,tipo:"Fixa"},
+{desc:"Pix Mercado",cat:"Alimentação",valor:0,tipo:"Diversos"},
+{desc:"Pix Combustível",cat:"Transporte",valor:0,tipo:"Diversos"},
+{desc:"Pix Farmácia",cat:"Saúde",valor:0,tipo:"Diversos"},
+{desc:"Débito / Pix Outros",cat:"Diversos",valor:0,tipo:"Diversos"},
+];
+let DEFAULT_SAIDAS=[]; // Saídas soltas - só pra despesa sem conta, o resto sobe pros cartões
 let DEFAULT_ENTRADAS=[
 {desc:"Salário",conta:"MP",valor:4600,icon:"💰"},
 {desc:"Férias",conta:"MP",valor:5906.55,icon:"🏖️"},
 {desc:"13º 1ª Parc",conta:"MP",valor:0,icon:"🎄"},
 {desc:"13º 2ª Parc",conta:"MP",valor:2083.70,icon:"🎄"},
-];
-let DEFAULT_CARTAO=[
-{desc:"Mercado",cat:"Alimentação",valor:0},
-{desc:"iFood / Comida",cat:"Comida",valor:0},
-{desc:"Combustível",cat:"Transporte",valor:0},
-{desc:"Farmácia",cat:"Saúde",valor:0},
-{desc:"Outros",cat:"Diversos",valor:0},
-];
-let DEFAULT_PIX=[
-{desc:"Pix Mercado",cat:"Alimentação",valor:0},
-{desc:"Pix Combustível",cat:"Transporte",valor:0},
-{desc:"Pix Farmácia",cat:"Saúde",valor:0},
-{desc:"Débito / Pix Outros",cat:"Diversos",valor:0},
 ];
 
 let mesAtual = localStorage.getItem('fin2_mesAtual') || '2026-12';
@@ -184,12 +183,30 @@ function carregarMes(){
   let p=localStorage.getItem('fin2_pix_'+mesAtual);
   let vc=localStorage.getItem('fin2_valorCartao_'+mesAtual);
   let vp=localStorage.getItem('fin2_valorPix_'+mesAtual);
-  saidas = s ? JSON.parse(s) : (mesAtual==='2026-12' ? JSON.parse(JSON.stringify(DEFAULT_SAIDAS)) : []);
+  // Se for arquivo antigo, MIGRA: tudo que era MP vai pro Pix, tudo que era Cartão MP vai pro Cartão
+  let saidasAntigas = s ? JSON.parse(s) : (mesAtual==='2026-12' ? [{desc:"Google One",conta:"Cartão MP",valor:9.99,tipo:"Assinaturas"},{desc:"MP Seg.",conta:"Cartão MP",valor:5.99,tipo:"Assinaturas"},{desc:"Prudential",conta:"Cartão MP",valor:146.08,tipo:"Fixa"},{desc:"Meli",conta:"Cartão MP",valor:9.90,tipo:"Assinaturas"},{desc:"Honda Elite",conta:"Cartão MP",valor:735.62,tipo:"Parcelada"},{desc:"Zurick Seg",conta:"Cartão MP",valor:134.13,tipo:"Parcelada"},{desc:"Netflix",conta:"Cartão MP",valor:25.90,tipo:"Assinaturas"},{desc:"Agua",conta:"MP",valor:100,tipo:"Fixa"},{desc:"Energia Eletrica",conta:"MP",valor:140,tipo:"Fixa"},{desc:"Tim Soso",conta:"MP",valor:20,tipo:"Fixa"},{desc:"Tim Cintia",conta:"MP",valor:32.99,tipo:"Fixa"},{desc:"Tim Fibra",conta:"MP",valor:99.99,tipo:"Fixa"}] : []);
+  saidas = [];
   entradas = e ? JSON.parse(e) : (mesAtual==='2026-12' ? JSON.parse(JSON.stringify(DEFAULT_ENTRADAS)) : []);
   cartao = c ? JSON.parse(c) : JSON.parse(JSON.stringify(DEFAULT_CARTAO));
   pix = p ? JSON.parse(p) : JSON.parse(JSON.stringify(DEFAULT_PIX));
-  valorCartao = vc!==null ? vc : (mesAtual==='2026-12' ? '1494.73' : '0');
+  // MIGRAÇÃO: se ainda tem saidas antigas e os cartões estão zerados, sobe elas
+  if(saidasAntigas.length>0 && !c && !p){
+    saidasAntigas.forEach(x=>{
+      if(x.conta==='MP'){
+        let achado = pix.find(y=>y.desc===x.desc);
+        if(achado) achado.valor=x.valor; else pix.push({desc:x.desc,cat:x.tipo||'Diversos',valor:x.valor,tipo:x.tipo});
+      } else {
+        let achado = cartao.find(y=>y.desc===x.desc);
+        if(achado) achado.valor=x.valor; else cartao.push({desc:x.desc,cat:x.tipo||'Diversos',valor:x.valor,tipo:x.tipo});
+      }
+    });
+  }
+  // Se tinha saidas soltas que não são MP/Cartão, mantém
+  if(s) { let tmp=JSON.parse(s); tmp.forEach(x=>{ if(x.conta!=='MP' && x.conta!=='Cartão MP') saidas.push(x); }); }
+  valorCartao = vc!==null ? vc : '1494.73';
   valorPix = vp!==null ? vp : '0';
+  // Se for primeiro uso, o total do Pix já é a soma das contas MP que subiram
+  if(vp===null && mesAtual==='2026-12'){ valorPix = String(pix.reduce((s,x)=>s+num(x.valor),0)); }
 }
 
 let saidas=[], entradas=[], cartao=[], pix=[];
@@ -202,7 +219,6 @@ function setFiltro(v){ filtroSaidas=v; render(); }
 
 function fmt(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function num(v){return parseFloat(String(v).replace(',','.'))||0}
-// REGRA DA CONTA: MP = Débito/Pix, Cartão MP = Cartão
 function ehDebito(conta){ return conta==='MP'; }
 function badgeConta(conta){ if(ehDebito(conta)) return `<span class="badgeConta badgeDebito">⚡ Débito / Pix</span>`; return `<span class="badgeConta badgeCartao">💳 Cartão</span>`; }
 function save(){
@@ -222,41 +238,41 @@ function toggleSec(qual){
   document.getElementById(qual==='saidas'?'topSaidas':'topEntradas').classList.toggle('fechado',!aberto[qual]);
 }
 function render(){
-  let top=`<div class="row cartao" onclick="toggleCartao()"><div class="icon">💳</div><div class="info"><b>Cartao Credito ${cartaoAberto?'▲':'▼'} ver gastos</b><span>Cartão MP • Clique pra abrir os gastos de dentro</span></div><div class="val">${fmt(valorCartao)}<small>Cartão</small></div><button class="edit" onclick="event.stopPropagation();abrirEditar('contaCartao',0)">✏️</button></div>
-  <div class="row pixRow" onclick="togglePix()"><div class="icon">⚡</div><div class="info"><b>Cartao Debito / Pix ${pixAberto?'▲':'▼'} ver gastos</b><span>MP • Clique pra abrir os gastos de dentro</span></div><div class="val">${fmt(valorPix)}<small>Débito / Pix</small></div><button class="edit" onclick="event.stopPropagation();abrirEditar('contaPix',0)">✏️</button></div>`;
+  let top=`<div class="row cartao" onclick="toggleCartao()"><div class="icon">💳</div><div class="info"><b>Cartao Credito ${cartaoAberto?'▲':'▼'} ver gastos</b><span>Cartão MP • Clique pra abrir</span></div><div class="val">${fmt(valorCartao)}<small>Cartão</small></div><button class="edit" onclick="event.stopPropagation();abrirEditar('contaCartao',0)">✏️</button></div>
+  <div class="row pixRow" onclick="togglePix()"><div class="icon">⚡</div><div class="info"><b>Cartao Debito / Pix ${pixAberto?'▲':'▼'} ver gastos</b><span>MP • Clique pra abrir</span></div><div class="val">${fmt(valorPix)}<small>Débito / Pix</small></div><button class="edit" onclick="event.stopPropagation();abrirEditar('contaPix',0)">✏️</button></div>`;
   document.getElementById('contasTop').innerHTML=top;
 
   let totC = cartao.reduce((s,x)=>s+num(x.valor),0);
   let difC = totC - num(valorCartao);
-  let d=`<div class="detalhe ${cartaoAberto?'open':''}"><h3>💳 Gastos dentro do Cartão Crédito</h3><p>Todo gasto com conta <b>Cartão MP</b> entra aqui. Total tem que bater com ${fmt(valorCartao)}.</p>`;
-  cartao.forEach((c,i)=>{ d+=`<div class="miniRow"><b>${c.desc}</b><span>${c.cat}</span><b style="text-align:right">${fmt(c.valor)}</b><button class="edit" onclick="abrirEditar('cartao',${i})">✏️</button><button class="del" onclick="remover('cartao',${i})">🗑️</button></div>`; });
-  d+=`<div class="totalLinha"><span>Total dentro do cartão</span><span>${fmt(totC)}</span></div>`;
-  if(totC===0) d+=`<div class="alerta warn">Lança os gastos pra ver onde o cartão foi.</div>`;
-  else if(Math.abs(difC)<0.01) d+=`<div class="alerta ok">✅ Bateu! Total do cartão confere.</div>`;
-  else d+=`<div class="alerta warn">⚠️ Falta lançar ${fmt(Math.abs(difC))} pra bater com a fatura.</div>`;
+  let d=`<div class="detalhe ${cartaoAberto?'open':''}"><h3>💳 Gastos dentro do Cartão Crédito</h3><p>Água? Não. Aqui só o que é <b>Cartão MP</b>: Google One, Prudential, Honda, Netflix... Total tem que bater com ${fmt(valorCartao)}.</p>`;
+  cartao.forEach((c,i)=>{ d+=`<div class="miniRow"><b>${c.desc}</b><span>${c.cat} • ${pill(c.tipo||'Diversos')}</span><b style="text-align:right">${fmt(c.valor)}</b><button class="edit" onclick="abrirEditar('cartao',${i})">✏️</button><button class="del" onclick="remover('cartao',${i})">🗑️</button></div>`; });
+  d+=`<div class="totalLinha"><span>Soma dos gastos</span><span>${fmt(totC)}</span></div>`;
+  if(Math.abs(difC)<0.01) d+=`<div class="alerta ok">✅ Bateu! Soma confere com a fatura.</div>`;
+  else if(totC===0) d+=`<div class="alerta warn">Lança os gastos.</div>`;
+  else d+=`<div class="alerta warn">⚠️ Falta ${fmt(Math.abs(difC))} pra bater com a fatura de ${fmt(valorCartao)}.</div>`;
   d+=`<div class="addMini"><input id="ncDesc" placeholder="Ex: Mercado"><input id="ncCat" placeholder="Categoria"><input id="ncValor" placeholder="Valor" inputmode="decimal"><button onclick="addCartaoRapido()">+</button></div></div>`;
   document.getElementById('detalheCartao').innerHTML=d;
 
   let totP = pix.reduce((s,x)=>s+num(x.valor),0);
   let difP = totP - num(valorPix);
-  let dp=`<div class="detalhe ${pixAberto?'open':''}" style="border-color:#bbf7d0"><h3>⚡ Gastos no Cartão Débito / Pix</h3><p>Todo gasto com conta <b>MP</b> entra aqui. Total tem que bater com ${fmt(valorPix)}.</p>`;
-  pix.forEach((c,i)=>{ dp+=`<div class="miniRow"><b>${c.desc}</b><span>${c.cat}</span><b style="text-align:right">${fmt(c.valor)}</b><button class="edit" onclick="abrirEditar('pix',${i})">✏️</button><button class="del" onclick="remover('pix',${i})">🗑️</button></div>`; });
-  dp+=`<div class="totalLinha"><span>Total no Débito / Pix</span><span>${fmt(totP)}</span></div>`;
-  if(totP===0) dp+=`<div class="alerta warn">Lança os Pix pra controlar onde foi.</div>`;
-  else if(Math.abs(difP)<0.01) dp+=`<div class="alerta ok">✅ Bateu! Total do Pix confere.</div>`;
-  else dp+=`<div class="alerta warn">⚠️ Falta lançar ${fmt(Math.abs(difP))} pra bater com o total.</div>`;
+  let dp=`<div class="detalhe ${pixAberto?'open':''}" style="border-color:#bbf7d0"><h3>⚡ Gastos no Cartão Débito / Pix</h3><p>Aqui só o que é <b>MP</b>: Água, Energia, Tim Soso, Tim Cintia, Tim Fibra... Total tem que bater com ${fmt(valorPix)}.</p>`;
+  pix.forEach((c,i)=>{ dp+=`<div class="miniRow"><b>${c.desc}</b><span>${c.cat} • ${pill(c.tipo||'Diversos')}</span><b style="text-align:right">${fmt(c.valor)}</b><button class="edit" onclick="abrirEditar('pix',${i})">✏️</button><button class="del" onclick="remover('pix',${i})">🗑️</button></div>`; });
+  dp+=`<div class="totalLinha"><span>Soma dos gastos</span><span>${fmt(totP)}</span></div>`;
+  if(Math.abs(difP)<0.01) dp+=`<div class="alerta ok">✅ Bateu! Soma confere.</div>`;
+  else if(totP===0) dp+=`<div class="alerta warn">Lança os Pix.</div>`;
+  else dp+=`<div class="alerta warn">⚠️ Falta ${fmt(Math.abs(difP))} pra bater com o total de ${fmt(valorPix)}.</div>`;
   dp+=`<div class="addMini"><input id="npDesc" placeholder="Ex: Pix Mercado"><input id="npCat" placeholder="Categoria"><input id="npValor" placeholder="Valor" inputmode="decimal"><button onclick="addPixRapido()">+</button></div></div>`;
   document.getElementById('detalhePix').innerHTML=dp;
 
-  let h=''; let vis=0;
-  saidas.forEach((s,i)=>{
-    if(filtroSaidas==='CONTA_DEBITO' && !ehDebito(s.conta)) return;
-    if(filtroSaidas==='CONTA_CARTAO' && ehDebito(s.conta)) return;
-    if(filtroSaidas!=='Todos' && filtroSaidas!=='CONTA_DEBITO' && filtroSaidas!=='CONTA_CARTAO' && s.tipo!==filtroSaidas) return;
-    vis++;
-    h+=`<div class="row"><div class="icon">${s.icon||'💸'}</div><div class="info"><b>${s.desc}</b><span>${badgeConta(s.conta)} • ${pill(s.tipo)}</span></div><div class="val">${fmt(s.valor)}</div><button class="edit" onclick="abrirEditar('saida',${i})">✏️</button><button class="del" onclick="remover('saida',${i})">🗑️</button></div>`;
-  });
-  if(vis===0) h=`<div class="vazio">Nenhuma saída com esse filtro.</div>`;
+  // SAÍDAS - agora só o que não tem conta MP/Cartão (quase sempre vazio, porque tudo subiu)
+  let h='';
+  if(saidas.length===0) h=`<div class="vazio">Tudo já subiu pros cartões lá em cima ☝️<br>Água, Luz e Tim estão dentro do Débito / Pix.<br>Google One, Honda e Netflix estão dentro do Cartão Crédito.<br><br>Se lançar uma despesa nova com MP, ela sobe pro Débito. Se lançar com Cartão MP, sobe pro Crédito.</div>`;
+  else {
+    saidas.forEach((s,i)=>{
+      if(filtroSaidas!=='Todos' && s.tipo!==filtroSaidas) return;
+      h+=`<div class="row"><div class="icon">${s.icon||'💸'}</div><div class="info"><b>${s.desc}</b><span>${badgeConta(s.conta)} • ${pill(s.tipo)}</span></div><div class="val">${fmt(s.valor)}</div><button class="edit" onclick="abrirEditar('saida',${i})">✏️</button><button class="del" onclick="remover('saida',${i})">🗑️</button></div>`;
+    });
+  }
   document.getElementById('listaSaidas').innerHTML=h;
   document.getElementById('listaSaidas').classList.toggle('fechado',!aberto.saidas);
   document.getElementById('topSaidas').classList.toggle('fechado',!aberto.saidas);
@@ -270,12 +286,12 @@ function render(){
   renderTotais();
 }
 function renderTotais(){
-  let totS=saidas.reduce((s,x)=>s+num(x.valor),0) + num(valorCartao) + num(valorPix);
+  let totS = num(valorCartao) + num(valorPix) + saidas.reduce((s,x)=>s+num(x.valor),0);
   let totE=entradas.reduce((s,x)=>s+num(x.valor),0);
   document.getElementById('totEnt').innerText=fmt(totE);
   document.getElementById('totSai').innerText=fmt(totS);
   document.getElementById('totSaldo').innerText=fmt(totE-totS);
-  document.getElementById('resumoSaidas').innerText=`• ${saidas.length} itens • ${fmt(saidas.reduce((s,x)=>s+num(x.valor),0))} + cartões`;
+  document.getElementById('resumoSaidas').innerText=`• Cartão ${fmt(valorCartao)} + Débito ${fmt(valorPix)}`;
   document.getElementById('resumoEntradas').innerText=`• ${entradas.length} itens • ${fmt(totE)}`;
 }
 function toggleCartao(){cartaoAberto=!cartaoAberto; if(cartaoAberto) pixAberto=false; render()}
@@ -302,7 +318,7 @@ function abrirEditar(lista,i){
 }
 function abrirNovo(lista){
   editando={lista,index:-1};
-  document.getElementById('modalTitulo').innerText = lista==='entrada'?'Nova entrada':'Nova despesa';
+  document.getElementById('modalTitulo').innerText = lista==='entrada'?'Nova entrada':'Nova despesa - vai subir pro cartão certo';
   document.getElementById('fDesc').value='';document.getElementById('fConta').value='MP';document.getElementById('fValor').value='';document.getElementById('fTipo').value='Diversos';document.getElementById('fCat').value='';
   document.getElementById('campoTipo').style.display='block';document.getElementById('campoCat').style.display='none';document.getElementById('wrapConta').style.display='block';
   document.getElementById('modalBg').classList.add('open');
@@ -313,19 +329,25 @@ function salvarModal(){
   let conta=document.getElementById('fConta').value;
   let valor=document.getElementById('fValor').value.trim()||'0';
   let tipo=document.getElementById('fTipo').value;
-  let cat=document.getElementById('fCat').value.trim()||'Diversos';
+  let cat=document.getElementById('fCat').value.trim()||tipo;
   if(!desc) return alert('Digite a descrição');
   if(editando.lista==='contaCartao'){ valorCartao=valor; fecharModal(); save(); render(); return; }
   if(editando.lista==='contaPix'){ valorPix=valor; fecharModal(); save(); render(); return; }
+  // NOVA REGRA: despesa nova já SOBE pro cartão certo pela conta
+  if(editando.index===-1 && editando.lista==='saida'){
+    if(conta==='MP'){ pix.push({desc,cat,tipo,valor}); valorPix = String(num(valorPix)+num(valor)); }
+    else { cartao.push({desc,cat,tipo,valor}); valorCartao = String(num(valorCartao)+num(valor)); }
+    fecharModal(); save(); render(); return;
+  }
   let novo;
-  if(editando.lista==='cartao'||editando.lista==='pix') novo={desc,cat,valor};
+  if(editando.lista==='cartao'||editando.lista==='pix') novo={desc,cat,valor,tipo};
   else if(editando.lista==='entrada') novo={desc,conta,valor,icon:'💰'};
   else novo={desc,conta,valor,tipo,icon: conta==='MP'?'⚡':'💳'};
   if(editando.index===-1){
-    if(editando.lista==='saida') saidas.push(novo);
-    else if(editando.lista==='entrada') entradas.push(novo);
+    if(editando.lista==='entrada') entradas.push(novo);
     else if(editando.lista==='cartao') cartao.push(novo);
-    else pix.push(novo);
+    else if(editando.lista==='pix') pix.push(novo);
+    else saidas.push(novo);
   } else {
     if(editando.lista==='saida') saidas[editando.index]={...saidas[editando.index],...novo};
     else if(editando.lista==='entrada') entradas[editando.index]={...entradas[editando.index],...novo};
@@ -347,34 +369,29 @@ function addCartaoRapido(){
   let c=document.getElementById('ncCat').value.trim()||'Diversos';
   let v=document.getElementById('ncValor').value.trim()||'0';
   if(!d) return alert('Digite o que gastou');
-  cartao.push({desc:d,cat:c,valor:v});save();render();
+  cartao.push({desc:d,cat:c,valor:v,tipo:'Diversos'});save();render();
 }
 function addPixRapido(){
   let d=document.getElementById('npDesc').value.trim();
   let c=document.getElementById('npCat').value.trim()||'Diversos';
   let v=document.getElementById('npValor').value.trim()||'0';
   if(!d) return alert('Digite o que gastou no Pix');
-  pix.push({desc:d,cat:c,valor:v});save();render();
+  pix.push({desc:d,cat:c,valor:v,tipo:'Diversos'});save();render();
 }
-// RESET DE VERDADE: apaga TODOS os meses
 function zerarTudo(){
   if(!confirm('Resetar TUDO? Vai apagar todos os meses e voltar pro original de dezembro.')) return;
-  // apaga todas as chaves fin2_ do celular
   let chaves=[];
   for(let i=0;i<localStorage.length;i++){ let k=localStorage.key(i); if(k && k.indexOf('fin2_')===0) chaves.push(k); }
   chaves.forEach(k=>localStorage.removeItem(k));
   mesAtual='2026-12';
-  saidas=JSON.parse(JSON.stringify(DEFAULT_SAIDAS));
-  entradas=JSON.parse(JSON.stringify(DEFAULT_ENTRADAS));
-  cartao=JSON.parse(JSON.stringify(DEFAULT_CARTAO));
-  pix=JSON.parse(JSON.stringify(DEFAULT_PIX));
-  valorCartao='1494.73'; valorPix='0';
+  saidas=[]; entradas=JSON.parse(JSON.stringify(DEFAULT_ENTRADAS));
+  cartao=JSON.parse(JSON.stringify(DEFAULT_CARTAO)); pix=JSON.parse(JSON.stringify(DEFAULT_PIX));
+  valorCartao='1494.73'; valorPix=String(pix.reduce((s,x)=>s+num(x.valor),0));
   cartaoAberto=false; pixAberto=false; filtroSaidas='Todos';
   document.getElementById('filtroSaidas').value='Todos';
   mostrarMes(); save(); render();
   alert('Resetado! Tudo voltou pro original.');
 }
-function zerar(){ zerarTudo(); }
 carregarMes(); mostrarMes(); render();
 </script>
 </body>
